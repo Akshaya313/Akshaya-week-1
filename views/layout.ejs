@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Marketplace</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-content">
+        <div class="brand">
+          <a href="/">🏪 Marketplace</a>
+        </div>
+        <nav class="main-nav">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/search" class="nav-link">Search</a>
+          <% if (!user) { %>
+            <a href="/login" class="nav-link">Login</a>
+            <a href="/register" class="nav-link btn-primary">Register</a>
+          <% } else { %>
+            <div class="user-menu">
+              <% if (user.role === 'merchant') { %>
+                <a href="/merchant/dashboard" class="nav-link">Dashboard</a>
+              <% } else if (user.role === 'customer') { %>
+                <a href="/customer/dashboard" class="nav-link">Dashboard</a>
+              <% } else if (user.role === 'admin') { %>
+                <a href="/admin" class="nav-link">Admin</a>
+              <% } %>
+              <span class="user-info">
+                <%= user.name %> (<%= user.role %>)
+              </span>
+              <a href="/logout" class="nav-link">Logout</a>
+            </div>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <% if (successMessage) { %>
+        <div class="alert alert-success">
+          ✓ <%= successMessage %>
+        </div>
+      <% } %>
+      
+      <% if (errorMessage) { %>
+        <div class="alert alert-error">
+          ✕ <%= errorMessage %>
+        </div>
+      <% } %>
+
+      <%= body %>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About</h4>
+          <p>A modern marketplace connecting merchants and customers for on-demand services.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/search">Browse Services</a></li>
+            <li><a href="/register">Join as Merchant</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <p>Questions? Contact us at support@marketplace.local</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Marketplace. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

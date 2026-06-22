@@ -1,0 +1,122 @@
+<%- include('layout', { title: title, body: `
+<section class="receipt-page">
+  <div class="receipt-container">
+    <div class="receipt-header">
+      <h1>✓ Order Confirmed</h1>
+      <p class="receipt-subtitle">Your order has been successfully created</p>
+    </div>
+    
+    <section class="panel receipt-card">
+      <h2>Order Details</h2>
+      
+      <div class="receipt-grid">
+        <div class="receipt-section">
+          <h3>Order Information</h3>
+          <div class="receipt-item">
+            <span class="receipt-label">Order ID:</span>
+            <span class="receipt-value"><strong>${order.id}</strong></span>
+          </div>
+          <div class="receipt-item">
+            <span class="receipt-label">Date:</span>
+            <span class="receipt-value">${new Date(order.createdAt).toLocaleString()}</span>
+          </div>
+          <div class="receipt-item">
+            <span class="receipt-label">Status:</span>
+            <span class="receipt-value"><span class="status-badge status-${order.status}">${order.status.toUpperCase()}</span></span>
+          </div>
+        </div>
+        
+        <div class="receipt-section">
+          <h3>Service Details</h3>
+          <div class="receipt-item">
+            <span class="receipt-label">Service:</span>
+            <span class="receipt-value">${order.serviceTitle}</span>
+          </div>
+          <div class="receipt-item">
+            <span class="receipt-label">Merchant:</span>
+            <span class="receipt-value">
+              ${merchant ? `<a href="/merchant/${merchant.id}">${merchant.name}</a>` : order.merchantId}
+            </span>
+          </div>
+        </div>
+        
+        <div class="receipt-section">
+          <h3>Customer Information</h3>
+          <div class="receipt-item">
+            <span class="receipt-label">Name:</span>
+            <span class="receipt-value">${order.customerName}</span>
+          </div>
+          <div class="receipt-item">
+            <span class="receipt-label">Email:</span>
+            <span class="receipt-value"><a href="mailto:${order.customerEmail}">${order.customerEmail}</a></span>
+          </div>
+        </div>
+        
+        <div class="receipt-section">
+          <h3>Payment Information</h3>
+          <div class="receipt-item">
+            <span class="receipt-label">Service Price:</span>
+            <span class="receipt-value">$${order.price.toFixed(2)}</span>
+          </div>
+          <div class="receipt-item">
+            <span class="receipt-label">Payment Status:</span>
+            <span class="receipt-value"><span class="payment-${order.paymentStatus}">${order.paymentStatus.toUpperCase()}</span></span>
+          </div>
+          ${order.paymentId ? `
+            <div class="receipt-item">
+              <span class="receipt-label">Payment ID:</span>
+              <span class="receipt-value"><small>${order.paymentId}</small></span>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+      
+      <div class="order-timeline">
+        <h3>Order Status Timeline</h3>
+        <div class="status-flow">
+          <div class="status-step ${['pending', 'confirmed', 'in-progress', 'completed'].includes(order.status) ? 'active' : ''}">
+            <div class="step-number">1</div>
+            <div class="step-label">Pending</div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="status-step ${['confirmed', 'in-progress', 'completed'].includes(order.status) ? 'active' : ''}">
+            <div class="step-number">2</div>
+            <div class="step-label">Confirmed</div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="status-step ${['in-progress', 'completed'].includes(order.status) ? 'active' : ''}">
+            <div class="step-number">3</div>
+            <div class="step-label">In Progress</div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="status-step ${order.status === 'completed' ? 'active' : ''}">
+            <div class="step-number">4</div>
+            <div class="step-label">Completed</div>
+          </div>
+        </div>
+      </div>
+      
+      ${order.notes ? `
+        <div class="order-notes">
+          <h3>Notes from Merchant</h3>
+          <p>${order.notes}</p>
+        </div>
+      ` : ''}
+    </section>
+    
+    <div class="receipt-actions">
+      <a href="${user && user.role === 'customer' ? '/customer/dashboard' : '/'}" class="btn btn-primary">
+        ${user && user.role === 'customer' ? '← Back to Dashboard' : '← Back to Home'}
+      </a>
+      ${user && user.role === 'merchant' ? `
+        <a href="/merchant/order/${order.id}" class="btn btn-secondary">Review Order</a>
+      ` : ''}
+    </div>
+    
+    <p class="receipt-footer">
+      A confirmation email has been sent to <strong>${order.customerEmail}</strong>. 
+      Please keep this order number for your records.
+    </p>
+  </div>
+</section>
+` }) %>

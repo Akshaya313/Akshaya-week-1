@@ -1,0 +1,144 @@
+<%- include('layout', { title: title, body: `
+<section class="dashboard admin-dashboard">
+  <div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage marketplace activity and monitor key metrics</p>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <div class="stat-value">${stats.totalMerchants}</div>
+      <div class="stat-label">Merchants</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${stats.totalCustomers}</div>
+      <div class="stat-label">Customers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${stats.totalOrders}</div>
+      <div class="stat-label">Total Orders</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">$${stats.totalRevenue.toFixed(2)}</div>
+      <div class="stat-label">Platform Revenue</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${stats.pendingOrders}</div>
+      <div class="stat-label">Pending Orders</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${stats.completedOrders}</div>
+      <div class="stat-label">Completed Orders</div>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <section class="panel">
+      <h2>Merchants (${stats.totalMerchants})</h2>
+      ${merchants.length === 0 ? '<p class="empty-state">No merchants registered yet.</p>' : `
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Category</th>
+                <th>Services</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${merchants.slice(0, 10).map((merchant) => `
+                <tr>
+                  <td><strong>${merchant.name}</strong></td>
+                  <td>${merchant.email}</td>
+                  <td>${merchant.category}</td>
+                  <td>${(merchant.services || []).length}</td>
+                  <td>${new Date(merchant.createdAt).toLocaleDateString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${merchants.length > 10 ? `<p><em>${merchants.length - 10} more merchants...</em></p>` : ''}
+      `}
+    </section>
+
+    <section class="panel">
+      <h2>Recent Orders (${stats.totalOrders})</h2>
+      ${orders.length === 0 ? '<p class="empty-state">No orders yet.</p>' : `
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Merchant</th>
+                <th>Service</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${orders.slice(0, 10).map((order) => `
+                <tr>
+                  <td><strong>${order.id}</strong></td>
+                  <td>${order.customerName}</td>
+                  <td>${order.merchantId}</td>
+                  <td>${order.serviceTitle}</td>
+                  <td>$${order.price.toFixed(2)}</td>
+                  <td><span class="status-badge status-${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span></td>
+                  <td>${new Date(order.createdAt).toLocaleDateString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${orders.length > 10 ? `<p><em>${orders.length - 10} more orders...</em></p>` : ''}
+      `}
+    </section>
+
+    <section class="panel">
+      <h2>Categories</h2>
+      <ul class="categories-list">
+        ${categories.map((category) => `
+          <li>${category}</li>
+        `).join('')}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Customers (${stats.totalCustomers})</h2>
+      ${customers.length === 0 ? '<p class="empty-state">No customers registered yet.</p>' : `
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Orders</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${customers.slice(0, 10).map((customer) => {
+                const customerOrders = orders.filter(o => o.customerId === customer.id).length;
+                return \`
+                  <tr>
+                    <td><strong>\${customer.name}</strong></td>
+                    <td>\${customer.email}</td>
+                    <td>\${customerOrders}</td>
+                    <td>\${new Date(customer.createdAt).toLocaleDateString()}</td>
+                  </tr>
+                \`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${customers.length > 10 ? `<p><em>${customers.length - 10} more customers...</em></p>` : ''}
+      `}
+    </section>
+  </div>
+</section>
+` }) %>
