@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.staging
+.env.development
+
+# Local database file (runtime-generated)
+data/db.sqlite
+data/db.json
+
+# Mock email log (runtime-generated)
+data/emails.log
+
+# Lock file (not needed in repo for this project)
+package-lock.json
+
+# Editor settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

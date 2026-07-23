@@ -1,2 +1,9 @@
+# Dependencies (install via npm install)
 node_modules/
-.env
+
+# Editor settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

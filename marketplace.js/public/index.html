@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Market • Multi-Tenant Marketplace</title>
+  <meta name="description" content="Discover, book, and review local professionals on the premium multi-tenant marketplace platform." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Stripe JS -->
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-shell">
+      <a class="brand" href="/" id="logo-link">
+        <span class="logo-icon">🏪</span> Northstar Market
+      </a>
+      <nav class="nav-links" id="navigation-links">
+        <!-- Dynamic Navigation Links injected by app.js -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Alert System -->
+  <div class="alert-wrapper container" id="alert-wrapper"></div>
+
+  <!-- Main View mountpoint -->
+  <main class="container" id="app">
+    <div class="loader-container">
+      <div class="loader"></div>
+      <p>Loading marketplace...</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>Northstar Market</h3>
+        <p class="muted">A next-generation on-demand services platform connecting customers and local experts.</p>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p class="muted">Contact us: support@northstarmarket.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Code -->
+  <script src="/app.js"></script>
+</body>
+</html>
